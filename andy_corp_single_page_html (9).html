@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sous Les Pavés La Plage</title>
+  <style>
+    :root {
+      --text:     #ffffff;
+      --ring: rgba(255,255,255,0.6);
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    html { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text);
+    }
+
+    .wrap {
+      text-align: center;
+      padding: clamp(2rem, 4vw, 3rem);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    h1 {
+      font-weight: 800;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      margin: 0 0 1.25rem 0;
+    }
+    h1 strong { font-weight: 900; }
+
+    .subtle {
+      opacity: 0.85;
+      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .button-container {
+      display: inline-block;
+      padding: 1.5rem;
+      background: repeating-linear-gradient(45deg, black 0 10px, yellow 10px 20px);
+      border-radius: 0.5rem; /* square box */
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .cta {
+      appearance: none;
+      border: none;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%; /* perfect circle */
+      background: radial-gradient(circle at top left, #ff4d4d, #b30000);
+      color: white;
+      font-weight: 900;
+      font-size: 1.8rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: inset 0 -8px 14px rgba(0,0,0,0.4), 0 8px 20px rgba(0,0,0,0.6);
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    .cta:hover { transform: translateY(-3px); box-shadow: inset 0 -8px 14px rgba(0,0,0,0.4), 0 12px 24px rgba(0,0,0,0.7); }
+    .cta:active { transform: translateY(1px); box-shadow: inset 0 -2px 6px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.5); }
+    .cta:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--ring), 0 8px 28px rgba(0,0,0,0.3); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta { transition: none; }
+    }
+
+    .emoji-fall {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      animation: tumble linear forwards;
+    }
+    @keyframes tumble {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <h1><strong>Sous Les Pavés La Plage</strong></h1>
+    <p class="subtle">Family Holidays in France · Modern UI demo</p>
+    <div class="button-container">
+      <button class="cta">Press</button>
+    </div>
+  </main>
+  <div class="emoji-fall"></div>
+  <script>
+    const btn = document.querySelector('.cta');
+    const emojiContainer = document.querySelector('.emoji-fall');
+
+    const holidayEmojis = ["🏖️","🌞","🍷","🍦","🚗","✈️","🏰","🥖","🍇","🌊","🗼"];
+
+    function playChime() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 880; // A5 note
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1);
+      osc.start();
+      osc.stop(ctx.currentTime + 1);
+    }
+
+    function launchEmojis() {
+      for (let i = 0; i < 15; i++) {
+        const emoji = document.createElement('div');
+        emoji.classList.add('emoji');
+        emoji.textContent = holidayEmojis[Math.floor(Math.random() * holidayEmojis.length)];
+        emoji.style.left = Math.random() * 100 + 'vw';
+        emoji.style.animationDuration = (2 + Math.random()*3) + 's';
+        emojiContainer.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 5000);
+      }
+    }
+
+    btn?.addEventListener('click', () => {
+      playChime();
+      launchEmojis();
+      setTimeout(() => {
+        window.open('https://www.andycorp.me', '_blank');
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
